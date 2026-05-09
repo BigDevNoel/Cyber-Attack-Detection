@@ -11,10 +11,12 @@ The project utilizes a multi-input Neural Network (`CyberModel`) implemented in 
 - **Output**: A final linear layer projects to the number of attack classes.
 
 ## Dataset
-The model uses a balanced and shuffled dataset of 10,000 network traffic entries (`cyber_attack_10k_balanced_shuffled.csv`). Features include:
-- `protocol`, `device_type`, `port_category`, `network_zone`
-- `packet_size_mean`, `duration_seconds`, `anomaly_score`
-- Target: `attack_type`
+The model uses a network traffic dataset for classification.
+- **File**: `cyber_attack_10k_balanced_shuffled.csv`.
+- **Location**: This file should be placed in a `datasets/` folder sibling to the project directory (at `../datasets/`).
+- **Loading**: Data is loaded using `pandas.read_csv()` and preprocessed using Scikit-learn's `LabelEncoder` and `StandardScaler`.
+- **Features**: Includes `protocol`, `device_type`, `port_category`, `network_zone`, `packet_size_mean`, `duration_seconds`, and `anomaly_score`.
+- **Target**: `attack_type`.
 
 ## Training
 - **Framework**: PyTorch & Scikit-learn.
